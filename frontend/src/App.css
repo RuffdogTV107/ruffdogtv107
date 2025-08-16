@@ -1,34 +1,190 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Roboto",
+    "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+    "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Typography */
+.prose {
+  @apply text-gray-900 leading-relaxed;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.prose h3 {
+  @apply text-xl font-bold text-gray-900 mt-8 mb-4;
 }
 
-.App-link {
-    color: #61dafb;
+.prose p {
+  @apply mb-4 text-gray-700 leading-7;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.prose p:first-child {
+  @apply text-lg text-gray-800 font-medium leading-8;
+}
+
+/* Line Clamp Utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded-lg;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+/* Smooth Transitions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Focus Styles */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+/* Image Loading States */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+
+/* AdSense Container Styles */
+.adsense-container {
+  @apply my-4 text-center;
+}
+
+.banner-ad {
+  @apply w-full bg-gray-50 border border-gray-200 rounded-lg p-4;
+  min-height: 90px;
+}
+
+.square-ad {
+  @apply bg-gray-50 border border-gray-200 rounded-lg p-4 mx-auto;
+  width: 300px;
+  min-height: 250px;
+}
+
+.skyscraper-ad {
+  @apply bg-gray-50 border border-gray-200 rounded-lg p-4;
+  width: 160px;
+  min-height: 600px;
+}
+
+.mobile-ad {
+  @apply w-full bg-gray-50 border border-gray-200 rounded-lg p-2;
+  min-height: 50px;
+}
+
+/* Responsive Design Helpers */
+@media (max-width: 640px) {
+  .prose {
+    @apply text-base;
+  }
+  
+  .prose h3 {
+    @apply text-lg;
+  }
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+.loading-shimmer {
+  animation: shimmer 1.2s ease-in-out infinite;
+  background: linear-gradient(to right, #f6f7f8 8%, #edeef1 18%, #f6f7f8 33%);
+  background-size: 800px 104px;
+}
+
+/* Category Colors */
+.category-music {
+  @apply bg-purple-600 text-white;
+}
+
+.category-politics {
+  @apply bg-blue-600 text-white;
+}
+
+.category-culture {
+  @apply bg-green-600 text-white;
+}
+
+.category-entertainment {
+  @apply bg-orange-600 text-white;
+}
+
+.category-lifestyle {
+  @apply bg-pink-600 text-white;
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+}
+
+/* Dark mode support (if needed later) */
+@media (prefers-color-scheme: dark) {
+  .auto-dark {
+    @apply bg-gray-900 text-white;
+  }
 }
